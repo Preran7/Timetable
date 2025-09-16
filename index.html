@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom & Timetable Scheduler</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #6366f1;
+        }
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background-color: #6366f1;
+            border-radius: 50%;
+        }
+        .timeline-line {
+            width: 2px;
+            background-color: #e5e7eb;
+        }
+        .tab-active {
+            border-bottom: 3px solid #6366f1;
+            color: #6366f1;
+        }
+        .timetable-cell {
+            min-height: 80px;
+            border: 1px solid #e5e7eb;
+        }
+        .timetable-header {
+            background-color: #f9fafb;
+            font-weight: 600;
+        }
+        .timetable-time {
+            background-color: #f3f4f6;
+            font-weight: 500;
+        }
+        .class-lecture {
+            background-color: #dbeafe;
+            border-left: 4px solid #3b82f6;
+        }
+        .class-lab {
+            background-color: #dcfce7;
+            border-left: 4px solid #22c55e;
+        }
+        .class-tutorial {
+            background-color: #ede9fe;
+            border-left: 4px solid #8b5cf6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-calendar-alt text-indigo-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">SmartScheduler</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-indigo-600 transition">Home</a>
+                    <a href="#features" class="text-gray-600 hover:text-indigo-600 transition">Features</a>
+                    <a href="#how-it-works" class="text-gray-600 hover:text-indigo-600 transition">How It Works</a>
+                    <a href="#demo" class="text-gray-600 hover:text-indigo-600 transition">Demo</a>
+                    <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-indigo-600 transition">
+                        <i class="fas fa-user-circle text-xl"></i>
+                    </button>
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Smart Classroom & Timetable Scheduler</h1>
+                    <p class="text-xl mb-8 text-indigo-100">Optimize your institution's scheduling processes with our AI-powered solution designed for modern education systems under NEP 2020.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-white text-indigo-600 px-6 py-3 rounded-md font-medium hover:bg-gray-100 transition">
+                            Get Started
+                        </button>
+                        <button class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-md font-medium hover:bg-indigo-700 transition">
+                            View Demo
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 backdrop-blur-sm">
+                        <div class="bg-white rounded-lg shadow-lg p-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-bold text-gray-800">Weekly Timetable</h3>
+                                <span class="text-sm text-gray-600">CS Department</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="bg-gray-100">
+                                            <th class="p-2 text-left">Time</th>
+                                            <th class="p-2 text-center">Mon</th>
+                                            <th class="p-2 text-center">Tue</th>
+                                            <th class="p-2 text-center">Wed</th>
+                                            <th class="p-2 text-center">Thu</th>
+                                            <th class="p-2 text-center">Fri</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="p-2 timetable-time">9:00-10:00</td>
+                                            <td class="p-2 class-lecture">Data Structures</td>
+                                            <td class="p-2"></td>
+                                            <td class="p-2 class-lab">Programming Lab</td>
+                                            <td class="p-2"></td>
+                                            <td class="p-2 class-tutorial">Algorithms</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 timetable-time">10:00-11:00</td>
+                                            <td class="p-2"></td>
+                                            <td class="p-2 class-lecture">Algorithms</td>
+                                            <td class="p-2"></td>
+                                            <td class="p-2 class-lecture">Data Structures</td>
+                                            <td class="p-2"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 timetable-time">11:15-12:15</td>
+                                            <td class="p-2 class-lab">Database Lab</td>
+                                            <td class="p-2"></td>
+                                            <td class="p-2 class-lecture">Web Development</td>
+                                            <td class="p-2"></td>
+                                            <td class="p-2 class-lecture">Database</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Key Features</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Our comprehensive solution addresses all aspects of timetable management in higher education institutions.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="mb-4">
+                        <i class="fas fa-robot feature-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">AI-Powered Scheduling</h3>
+                    <p class="text-gray-600">Advanced algorithms optimize timetables considering multiple constraints and preferences.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="mb-4">
+                        <i class="fas fa-users feature-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Multi-Department Support</h3>
+                    <p class="text-gray-600">Efficiently manage schedules across multiple departments with centralized control.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="mb-4">
+                        <i class="fas fa-chalkboard-teacher feature-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Resource Management</h3>
+                    <p class="text-gray-600">Optimize classroom and laboratory utilization with intelligent resource allocation.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="mb-4">
+                        <i class="fas fa-user-graduate feature-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Faculty Workload Balance</h3>
+                    <p class="text-gray-600">Ensure fair distribution of teaching hours and prevent faculty burnout.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle feature-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Approval Workflow</h3>
+                    <p class="text-gray-600">Streamlined approval process with role-based access and version control.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="mb-4">
+                        <i class="fas fa-file-export feature-icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Export & Sharing</h3>
+                    <p class="text-gray-600">Export timetables in multiple formats and share with stakeholders seamlessly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">How It Works</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Our simple 4-step process makes timetable generation efficient and hassle-free.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="flex flex-col items-center mr-4">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-line h-full"></div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">1. Input Parameters</h3>
+                                    <p class="text-gray-600">Define departments, subjects, faculty, classrooms, and constraints through our intuitive interface.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex flex-col items-center mr-4">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-line h-full"></div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">2. Generate Timetables</h3>
+                                    <p class="text-gray-600">Our AI engine creates multiple optimized timetable options using advanced algorithms.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex flex-col items-center mr-4">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-line h-full"></div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">3. Review & Compare</h3>
+                                    <p class="text-gray-600">Evaluate different options based on metrics like classroom utilization and workload balance.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex flex-col items-center mr-4">
+                                    <div class="timeline-dot"></div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">4. Approve & Publish</h3>
+                                    <p class="text-gray-600">Finalize the best option through our approval workflow and publish to stakeholders.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 flex justify-center">
+                        <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold mb-4">Timetable Generation</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Academic Year</label>
+                                        <select class="w-full p-2 border border-gray-300 rounded-md">
+                                            <option>2023-2024</option>
+                                            <option>2024-2025</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Semester</label>
+                                        <select class="w-full p-2 border border-gray-300 rounded-md">
+                                            <option>Fall</option>
+                                            <option>Spring</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Departments</label>
+                                        <div class="space-y-2">
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2" checked>
+                                                <span>Computer Science</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2" checked>
+                                                <span>Electronics</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2">
+                                                <span>Mechanical</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <button class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition">
+                                        Generate Timetable
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="border-t pt-4">
+                                <h4 class="font-medium mb-2">Generation Progress</h4>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-indigo-600 h-2.5 rounded-full" style="width: 65%"></div>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">Generating with Constraint Satisfaction Algorithm...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Interactive Demo</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our platform with this interactive demo of the timetable management system.</p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+                    <div class="border-b">
+                        <div class="flex">
+                            <button class="px-6 py-3 font-medium tab-active">Timetable Viewer</button>
+                            <button class="px-6 py-3 font-medium text-gray-600 hover:text-indigo-600">Comparison</button>
+                            <button class="px-6 py-3 font-medium text-gray-600 hover:text-indigo-600">Approval</button>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Computer Science Department - Fall 2023</h3>
+                                <p class="text-gray-600">Generated using Constraint Satisfaction Algorithm</p>
+                            </div>
+                            <div class="flex space-x-2 mt-4 md:mt-0">
+                                <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-50 transition">
+                                    <i class="fas fa-file-pdf mr-2"></i> Export PDF
+                                </button>
+                                <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-50 transition">
+                                    <i class="fas fa-file-excel mr-2"></i> Export Excel
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <div class="text-sm text-gray-600 mb-1">Classroom Utilization</div>
+                                <div class="text-2xl font-bold text-indigo-600">87%</div>
+                                <div class="text-xs text-gray-500 mt-1">Optimal: 80-90%</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <div class="text-sm text-gray-600 mb-1">Faculty Workload Balance</div>
+                                <div class="text-2xl font-bold text-indigo-600">92%</div>
+                                <div class="text-xs text-gray-500 mt-1">Higher is better</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <div class="text-sm text-gray-600 mb-1">Student Clashes</div>
+                                <div class="text-2xl font-bold text-indigo-600">2</div>
+                                <div class="text-xs text-gray-500 mt-1">Lower is better</div>
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse">
+                                <thead>
+                                    <tr>
+                                        <th class="p-2 timetable-header border">Time</th>
+                                        <th class="p-2 timetable-header border">Monday</th>
+                                        <th class="p-2 timetable-header border">Tuesday</th>
+                                        <th class="p-2 timetable-header border">Wednesday</th>
+                                        <th class="p-2 timetable-header border">Thursday</th>
+                                        <th class="p-2 timetable-header border">Friday</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 timetable-time border">9:00-10:00</td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Data Structures</div>
+                                            <div class="text-xs">Dr. Smith | CS-2A</div>
+                                            <div class="text-xs">Classroom 101</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lab">
+                                            <div class="font-medium">Programming Lab</div>
+                                            <div class="text-xs">Dr. Johnson | CS-1A</div>
+                                            <div class="text-xs">Lab 201</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-tutorial">
+                                            <div class="font-medium">Algorithms</div>
+                                            <div class="text-xs">Dr. Johnson | CS-2A</div>
+                                            <div class="text-xs">Classroom 102</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 timetable-time border">10:00-11:00</td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Algorithms</div>
+                                            <div class="text-xs">Dr. Johnson | CS-2A</div>
+                                            <div class="text-xs">Classroom 101</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Data Structures</div>
+                                            <div class="text-xs">Dr. Smith | CS-2A</div>
+                                            <div class="text-xs">Classroom 102</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 timetable-time border">11:15-12:15</td>
+                                        <td class="p-2 timetable-cell border class-lab">
+                                            <div class="font-medium">Database Lab</div>
+                                            <div class="text-xs">Dr. Smith | CS-3A</div>
+                                            <div class="text-xs">Lab 202</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Web Development</div>
+                                            <div class="text-xs">Dr. Johnson | CS-3A</div>
+                                            <div class="text-xs">Classroom 101</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Database</div>
+                                            <div class="text-xs">Dr. Smith | CS-3A</div>
+                                            <div class="text-xs">Classroom 102</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 timetable-time border">12:15-13:15</td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Machine Learning</div>
+                                            <div class="text-xs">Dr. Williams | CS-4A</div>
+                                            <div class="text-xs">Classroom 101</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lab">
+                                            <div class="font-medium">ML Lab</div>
+                                            <div class="text-xs">Dr. Williams | CS-4A</div>
+                                            <div class="text-xs">Lab 201</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 timetable-time border">14:00-15:00</td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Introduction to Programming</div>
+                                            <div class="text-xs">Dr. Johnson | CS-1A</div>
+                                            <div class="text-xs">Classroom 101</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Software Engineering</div>
+                                            <div class="text-xs">Dr. Smith | CS-4A</div>
+                                            <div class="text-xs">Classroom 102</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-tutorial">
+                                            <div class="font-medium">Programming</div>
+                                            <div class="text-xs">Dr. Johnson | CS-1A</div>
+                                            <div class="text-xs">Classroom 101</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 timetable-time border">15:00-16:00</td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lab">
+                                            <div class="font-medium">Programming Lab</div>
+                                            <div class="text-xs">Dr. Johnson | CS-1A</div>
+                                            <div class="text-xs">Lab 201</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                        <td class="p-2 timetable-cell border class-lecture">
+                                            <div class="font-medium">Computer Networks</div>
+                                            <div class="text-xs">Dr. Williams | CS-3A</div>
+                                            <div class="text-xs">Classroom 101</div>
+                                        </td>
+                                        <td class="p-2 timetable-cell border"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <div class="flex items-center">
+                                    <div class="w-4 h-4 bg-blue-100 border-l-4 border-blue-500 mr-2"></div>
+                                    <span class="text-sm">Lecture</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-4 h-4 bg-green-100 border-l-4 border-green-500 mr-2"></div>
+                                    <span class="text-sm">Lab</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-4 h-4 bg-purple-100 border-l-4 border-purple-500 mr-2"></div>
+                                    <span class="text-sm">Tutorial</span>
+                                </div>
+                            </div>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition">
+                                Approve Timetable
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">What Our Users Say</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Hear from institutions that have transformed their scheduling processes with our solution.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Dr. Priya Sharma</h4>
+                            <p class="text-sm text-gray-600">Head of CS Department</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"SmartScheduler has reduced our timetable generation time from weeks to just hours. The optimization algorithms ensure all constraints are met while maximizing resource utilization."</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Prof. Rajesh Kumar</h4>
+                            <p class="text-sm text-gray-600">Academic Director</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"The approval workflow has streamlined our processes significantly. Department heads can now review and approve timetables digitally, saving time and improving transparency."</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Dr. Ananya Patel</h4>
+                            <p class="text-sm text-gray-600">Dean of Academics</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"Implementing SmartScheduler has helped us align with NEP 2020 requirements effectively. The multi-department support and flexible scheduling options are exactly what we needed."</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-indigo-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Transform Your Scheduling Process?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto text-indigo-100">Join institutions across the country that have optimized their timetables with SmartScheduler.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button class="bg-white text-indigo-600 px-6 py-3 rounded-md font-medium hover:bg-gray-100 transition">
+                    Request a Demo
+                </button>
+                <button class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-md font-medium hover:bg-indigo-700 transition">
+                    Contact Sales
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-calendar-alt text-indigo-400 text-2xl"></i>
+                        <span class="text-xl font-bold">SmartScheduler</span>
+                    </div>
+                    <p class="text-gray-400">Optimizing educational scheduling for modern institutions under NEP 2020.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Features</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">How It Works</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-md text-gray-800 w-full">
+                        <button class="bg-indigo-600 px-4 py-2 rounded-r-md hover:bg-indigo-700 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 SmartScheduler. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
